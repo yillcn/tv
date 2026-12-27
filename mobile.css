@@ -1,0 +1,139 @@
+/* 环球视频伴侣 · touch / handset layout (loaded after the shared desktop styles) */
+.window-controls, #btnOutputDevice, #btnAudioTrack, #btnPip, #audioMenu { display: none !important; }
+.source-row { display: none !important; }
+
+@media (max-width: 1000px) {
+  html, body { width: 100%; height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { min-height: 100dvh; overscroll-behavior-y: none; }
+  .app-frame {
+    display: flex; flex-direction: column; gap: 8px;
+    width: 100%; height: auto; min-height: 100dvh;
+    padding: calc(6px + env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+  .app-header { flex: none; min-height: 42px; gap: 8px; padding: 0 2px; }
+  .brand { width: auto; gap: 8px; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 11px; font-size: 16px; }
+  .brand-title { font-size: 15.5px; }
+  .brand-sub, .version-pill, .header-copy, .header-clock, .window-controls { display: none !important; }
+  .header-right { gap: 6px; }
+  .header-icon { width: 34px; height: 34px; border-radius: 10px; }
+
+  .sidebar { display: block; flex: none; width: 100%; padding: 6px 6px 4px; border-radius: 17px; overflow: visible; }
+  .side-divider, .side-section-head, .sidebar-spacer, .local-video-btn, .source-stamp { display: none !important; }
+  .primary-nav { flex-direction: row; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .primary-nav::-webkit-scrollbar { display: none; }
+  .nav-item { flex: 1; justify-content: center; gap: 5px; width: auto; height: 36px; padding: 0 5px; border-radius: 11px; font-size: 11.5px; white-space: nowrap; }
+  .nav-item .icon { width: 15px; height: 15px; }
+  .nav-count { min-width: 20px; margin-left: 1px; padding: 1px 5px; font-size: 9.5px; }
+  .category-list { flex-direction: row; gap: 5px; overflow-x: auto; overflow-y: hidden; padding: 7px 1px 2px; scrollbar-width: none; }
+  .category-list::-webkit-scrollbar { display: none; }
+  .category-item { flex: none; width: auto; height: 31px; gap: 5px; padding: 0 10px; border-radius: 999px; font-size: 11.5px; background: rgba(255, 255, 255, 0.055); }
+  .cat-dot { width: 6px; height: 6px; }
+  .cat-count { font-size: 9.5px; }
+
+  .main-area { display: block; width: 100%; min-width: 0; }
+  .topbar { min-height: 0; margin: 0 2px 2px; gap: 8px; }
+  .page-eyebrow { display: none; }
+  .page-title-row { display: block; margin: 0; white-space: normal; }
+  .page-title-row h1 { font-size: 20px; }
+  .page-subtitle { display: none; }
+  .topbar-actions { gap: 5px; }
+  .stat-chip { display: none; }
+  .shuffle-btn { height: 32px; padding: 0 10px; font-size: 11px; }
+
+  .workspace { display: flex; flex-direction: column; gap: 8px; }
+  .stage-column { width: 100%; overflow: visible; padding-right: 0; scrollbar-gutter: auto; }
+  .player-shell { border-radius: 17px; aspect-ratio: 16 / 10; }
+  .player-topbar { padding: 9px 9px 26px; }
+  .on-air-pill { max-width: 82%; height: 26px; padding: 0 8px; font-size: 10px; }
+  .public-signal-pill { height: 24px; padding: 0 7px; font-size: 9px; }
+  .player-controls { gap: 2px; padding: 26px 8px 7px; }
+  .controls-spacer { min-width: 1px; }
+  .player-controls .ctrl-btn:not(.ctrl-play) { width: 31px; height: 31px; }
+  .ctrl-btn.ctrl-play { width: 35px; height: 35px; }
+  .volume-group, #btnOutputDevice, #btnPip { display: none !important; }
+  .live-pill { margin-left: 0; height: 24px; padding: 0 7px; font-size: 9.5px; }
+  .quality-pill { height: 24px; padding: 0 7px; font-size: 9.5px; }
+  .audio-track-btn { width: 27px; height: 24px; padding: 0; justify-content: center; }
+  .audio-track-btn span { display: none; }
+  .quality-menu { right: 8px; bottom: 44px; max-width: calc(100% - 16px); }
+  .quality-menu.audio-menu { width: min(238px, calc(100% - 16px)); }
+  .player-overlay { gap: 4px; padding: 22px 14px 38px; }
+  .player-overlay .overlay-logo { width: 46px; height: 46px; border-radius: 14px; }
+  .player-overlay .overlay-title { margin-top: 4px; font-size: 14px; }
+  .player-overlay .overlay-text { font-size: 10px; line-height: 1.45; }
+  .player-overlay .overlay-play-big { width: 46px; height: 46px; }
+  .player-overlay .overlay-btn { height: 32px; padding: 0 11px; font-size: 11px; }
+  .overlay-logo .logo-monogram { font-size: 18px; }
+  .player-shell:fullscreen .player-controls { padding: calc(56px + env(safe-area-inset-bottom)) 16px 18px; }
+  .player-shell:fullscreen .player-topbar { padding: calc(16px + env(safe-area-inset-top)) 16px 44px; }
+
+  .now-card { grid-template-columns: 42px minmax(0, 1fr); column-gap: 10px; row-gap: 4px; margin-top: 8px; padding: 10px 12px; border-radius: 17px; }
+  .now-logo { width: 42px; height: 42px; border-radius: 12px; }
+  .now-monogram { font-size: 15px; }
+  .now-eyebrow { gap: 4px; font-size: 10px; }
+  .now-title { margin: 2px 0; font-size: 18px; }
+  .now-desc, .now-side, .source-row { display: none; }
+  #upNextSlot, .stage-footnote { display: none !important; }
+
+  .library-panel { flex: none; width: 100%; border-radius: 19px; overflow: hidden; }
+  .library-top { gap: 7px; padding: 11px 9px 5px; }
+  .library-kicker { display: none; }
+  .library-title-row h2 { font-size: 18px; }
+  .search-box { height: 40px; }
+  .search-box input { font-size: 16px; }
+  .channel-list { max-height: min(62vh, 620px); gap: 2px; overflow-y: auto; padding: 4px 5px 7px; }
+  .channel-row { min-height: 54px; gap: 8px; padding: 7px 5px 7px 7px; border-radius: 12px; }
+  .row-logo { width: 45px; height: 35px; border-radius: 10px; }
+  .row-name { font-size: 12.5px; }
+  .row-meta { font-size: 10px; }
+  .row-fav { width: 35px; height: 35px; }
+  .library-footer { padding: 8px 11px; font-size: 9.5px; }
+
+  .modal-backdrop { padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+  .modal-card { width: 100%; max-height: 92dvh; border-radius: 18px; }
+  .modal-head { padding: 15px 16px 10px; }
+  .modal-head h2 { font-size: 19px; }
+  .modal-scroll { padding: 0 16px 8px; }
+  .modal-foot { flex-wrap: wrap; gap: 6px; padding: 10px 16px 12px; }
+  .modal-section { padding: 13px 0; }
+  .shortcut-grid { grid-template-columns: 1fr; gap: 6px; }
+  #openDataFolderBtn { display: none !important; }
+  input[type="search"], input[type="text"], input[type="password"] { font-size: 16px; }
+  #adultGateBackdrop, #adultLockBtn { display: none !important; }
+}
+
+@media (max-width: 600px) {
+  .player-shell { aspect-ratio: 4 / 3; }
+  .public-signal-pill { display: none; }
+  .on-air-pill { max-width: 100%; }
+  .quality-menu { bottom: 42px; }
+}
+
+/* Landscape tablets (for example a 1920x1080 Huawei MatePad at density 2 → 960x540 CSS px). */
+@media (min-width: 760px) and (max-width: 1100px) and (orientation: landscape) {
+  .app-frame { gap: 5px; }
+  .app-header { min-height: 36px; }
+  .sidebar { display: flex; flex-direction: row; align-items: center; gap: 7px; padding: 4px 6px; }
+  .primary-nav { flex: none; width: auto; overflow: visible; gap: 3px; }
+  .nav-item { flex: none; height: 34px; padding: 0 10px; }
+  .category-list { flex: 1 1 auto; padding: 0; }
+  .category-item { height: 29px; }
+  .topbar { margin-bottom: 0; }
+  .page-title-row h1 { font-size: 18px; }
+  .workspace { flex-direction: row; align-items: flex-start; gap: 10px; }
+  .stage-column { flex: 1 1 auto; min-width: 0; width: auto; }
+  .player-shell { aspect-ratio: 16 / 9; border-radius: 15px; }
+  #nowCardSlot { display: none; }
+  .library-panel { flex: 0 0 308px; width: 308px; max-height: calc(100dvh - 142px); }
+  .library-top { padding: 8px 8px 3px; gap: 5px; }
+  .channel-list { min-height: 160px; max-height: calc(100dvh - 290px); }
+  .channel-row { min-height: 49px; }
+  .row-logo { width: 41px; height: 32px; }
+  .quality-menu { bottom: 42px; }
+}
+
+@media (display-mode: standalone) {
+  .app-header { padding-top: env(safe-area-inset-top); }
+}

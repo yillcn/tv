@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src https: http:; media-src https: http: file: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="环球视频伴侣">
+  <meta name="theme-color" content="#f26a75">
+  <title>环球视频伴侣</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.2 5.4v13.2a1 1 0 0 0 1.53.85l10.2-6.6a1 1 0 0 0 0-1.69L9.73 4.55A1 1 0 0 0 8.2 5.4Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.4" y="4.8" width="4.1" height="14.4" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.5" y="4.8" width="4.1" height="14.4" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-volume-high" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.4v13.2l-4.8-4.1H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z"/><path d="M15.3 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-volume-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.4v13.2l-4.8-4.1H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z"/><path d="m16 9.3 5 5.4m0-5.4-5 5.4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M18.2 16.2A8 8 0 1 1 20 12"/></symbol>
+    <symbol id="i-picture" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><rect x="12" y="11" width="6.5" height="5.5" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></symbol>
+    <symbol id="i-fullscreen-exit" viewBox="0 0 24 24"><path d="M4 8.5h4.5V4M20 8.5h-4.5V4M15.5 20v-4.5H20M8.5 20v-4.5H4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.8a5.3 5.3 0 0 0-7.5 0L12 7.1l-1.3-1.3a5.3 5.3 0 0 0-7.5 7.5L12 22l8.8-8.7a5.3 5.3 0 0 0 0-7.5Z"/></symbol>
+    <symbol id="i-heart-fill" viewBox="0 0 24 24"><path d="M20.8 5.8a5.3 5.3 0 0 0-7.5 0L12 7.1l-1.3-1.3a5.3 5.3 0 0 0-7.5 7.5L12 22l8.8-8.7a5.3 5.3 0 0 0 0-7.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m8 3 4 3 4-3M8 22h8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M12 7.2v5.2l3.4 2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.5 1.2-1.8 3.2-1.9-.6a7 7 0 0 1-1.8 1l-.3 2h-3.7l-.3-2a7 7 0 0 1-1.8-1l-1.9.6-1.8-3.2 1.5-1.2a7 7 0 0 1 0-2.2l-1.5-1.2L6 6.9l1.9.6a7 7 0 0 1 1.8-1l.3-2h3.7l.3 2a7 7 0 0 1 1.8 1l1.9-.6 1.8 3.2-1.5 1.2a7 7 0 0 1 0 2.2Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M3.5 12h17M12 3.2c2.3 2.3 3.5 5.4 3.5 8.8s-1.2 6.5-3.5 8.8c-2.3-2.3-3.5-5.4-3.5-8.8s1.2-6.5 3.5-8.8Z"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3.5 7h2.2c4.8 0 6.1 10 10.8 10h4M17 13.2l4 3.8-4 3.8M3.5 17h2.2c1.3 0 2.4-.7 3.3-1.7M14.2 7c1-1.1 1.4-1 2.3-1h4M17 2.2 21 6l-4 3.8"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.7"/><path d="M7 4.5v15M17 4.5v15M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 10.7v5.2M12 7.5h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.8 2.7 17.5a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 4.8a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.4M12 16.6h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 6.8"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.2A2.2 2.2 0 0 1 5.2 5H9l2 2.3h7.8A2.2 2.2 0 0 1 21 9.5v8.3a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 17.8V7.2Z"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.8c.6 5.6 2.8 7.8 8.4 8.4-5.6.6-7.8 2.8-8.4 8.4-.6-5.6-2.8-7.8-8.4-8.4 5.6-.6 7.8-2.8 8.4-8.4Z"/><path d="M19 16.5c.2 1.8.9 2.5 2.7 2.7-1.8.2-2.5.9-2.7 2.7-.2-1.8-.9-2.5-2.7-2.7 1.8-.2 2.5-.9 2.7-2.7Z"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 8V3.5h4.5"/><path d="M4.6 8.1A8.5 8.5 0 1 1 3.5 12"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M9.5 14.5 14.5 9.5M8 12l-2 2a3.5 3.5 0 0 0 5 5l2-2M16 12l2-2a3.5 3.5 0 0 0-5-5l-2 2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V7.7a4 4 0 0 1 8 0v2.8M12 14.4v2.2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 19.5 6v5.5c0 4.5-2.9 7.7-7.5 9.5-4.6-1.8-7.5-5-7.5-9.5V6L12 3Z"/><path d="M9.2 12.1 11.2 14l3.8-4.2"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></symbol>
+  </svg>
+
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-orb orb-a"></span>
+    <span class="ambient-orb orb-b"></span>
+    <span class="ambient-grid"></span>
+  </div>
+
+  <div class="app-frame" id="appFrame">
+    <header class="app-header" id="appHeader">
+      <div class="brand" aria-label="环球视频伴侣">
+        <div class="brand-mark" aria-hidden="true"><span>XY</span></div>
+        <div class="brand-words">
+          <div class="brand-title">环球视频伴侣</div>
+          <div class="brand-sub">AROUND THE WORLD, LIVE.</div>
+        </div>
+        <span class="version-pill">1.0</span>
+      </div>
+      <div class="header-copy">
+        <span class="header-copy-main">把世界，调到眼前。</span>
+        <span class="header-copy-sub">公开直播信号 · 人工策展 · 逐条校验</span>
+      </div>
+      <div class="header-right">
+        <div class="header-clock" aria-label="当前时间">
+          <span id="headerClock">--:--</span>
+          <small id="headerDate">加载中</small>
+        </div>
+        <button class="icon-btn header-icon" id="settingsBtn" type="button" aria-label="设置与说明" title="设置与说明">
+          <svg class="icon"><use href="#i-settings"></use></svg>
+        </button>
+        <div class="window-controls" id="windowControls" aria-label="窗口控制">
+          <button class="win-btn" id="winMinimize" type="button" aria-label="最小化" title="最小化">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" /></svg>
+          </button>
+          <button class="win-btn" id="winMaximize" type="button" aria-label="最大化" title="最大化">
+            <svg viewBox="0 0 16 16" aria-hidden="true" id="winMaxIcon"><rect x="3.3" y="3.3" width="9.4" height="9.4" rx=".8"/></svg>
+          </button>
+          <button class="win-btn win-close" id="winClose" type="button" aria-label="关闭" title="关闭">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <aside class="sidebar panel" aria-label="导航与分类">
+      <nav class="primary-nav" aria-label="主菜单">
+        <button class="nav-item is-active" type="button" data-view="live">
+          <svg class="icon"><use href="#i-tv"></use></svg>
+          <span>直播电视</span>
+          <i class="nav-indicator" aria-hidden="true"></i>
+        </button>
+        <button class="nav-item" type="button" data-view="favorites">
+          <svg class="icon"><use href="#i-heart"></use></svg>
+          <span>我的收藏</span>
+          <b class="nav-count" id="favoriteCount">0</b>
+        </button>
+        <button class="nav-item" type="button" data-view="recent">
+          <svg class="icon"><use href="#i-clock"></use></svg>
+          <span>最近观看</span>
+          <b class="nav-count" id="recentCount">0</b>
+        </button>
+      </nav>
+
+      <div class="side-divider"></div>
+
+      <div class="side-section-head">
+        <span>频道分类</span>
+        <small>EXPLORE</small>
+      </div>
+      <div class="category-list" id="categoryList" role="list" aria-label="频道分类"></div>
+
+      <div class="sidebar-spacer"></div>
+
+      <button class="local-video-btn" id="localVideoBtn" type="button" title="打开电脑里的视频文件">
+        <span class="local-video-icon"><svg class="icon"><use href="#i-film"></use></svg></span>
+        <span class="local-video-copy"><strong>打开本地视频</strong><small>MP4 · WebM · MOV · M4V</small></span>
+        <svg class="icon local-video-arrow"><use href="#i-chevron-right"></use></svg>
+      </button>
+
+      <button class="source-stamp" id="sourceStamp" type="button" title="查看数据来源与说明">
+        <span class="source-stamp-dot"></span>
+        <span class="source-stamp-copy">
+          <strong>公开信号 · 多源校验</strong>
+          <small id="sidebarUpdated">正在读取目录…</small>
+        </span>
+      </button>
+    </aside>
+
+    <main class="main-area" aria-label="直播电视">
+      <div class="topbar">
+        <div class="page-heading">
+          <div class="page-eyebrow" id="pageEyebrow"><span class="eyebrow-line"></span>LIVE TELEVISION</div>
+          <div class="page-title-row">
+            <h1 id="pageTitle">直播电视</h1>
+            <span class="page-subtitle" id="pageSubtitle">选一个频道，去世界的另一端看看。</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="stat-chip" title="已通过主清单与首个直播分片校验的频道数">
+            <span class="live-dot"></span><b id="statChannels">--</b><span>路已校验</span>
+          </div>
+          <div class="stat-chip stat-chip-soft" title="频道覆盖的国家和地区">
+            <svg class="icon"><use href="#i-globe"></use></svg><b id="statCountries">--</b><span>个地区</span>
+          </div>
+          <button class="adult-lock-btn" id="adultLockBtn" type="button" hidden title="锁定成人专区并清除本次解锁状态">
+            <svg class="icon"><use href="#i-lock"></use></svg><span>锁定 18+</span>
+          </button>
+          <button class="shuffle-btn" id="shuffleBtn" type="button" title="随机播放一个频道">
+            <svg class="icon"><use href="#i-shuffle"></use></svg><span>手气不错</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <section class="stage-column" aria-label="播放器与频道信息">
+          <div class="player-shell" id="playerShell" data-state="idle">
+            <video id="video" playsinline preload="none"></video>
+            <div class="video-vignette" aria-hidden="true"></div>
+            <div class="player-topbar">
+              <div class="on-air-pill" id="onAirPill">
+                <span class="on-air-dot"></span>
+                <span id="onAirText">等待选台</span>
+              </div>
+              <div class="player-badge-right">
+                <span class="public-signal-pill" id="publicSignalPill"><svg class="icon"><use id="publicSignalIcon" href="#i-globe"></use></svg><span id="publicSignalText">公开信号</span></span>
+              </div>
+            </div>
+            <div class="buffer-ring" id="bufferRing" aria-hidden="true"><span></span></div>
+            <div class="player-overlay" id="playerOverlay" aria-live="polite"></div>
+            <div class="quality-menu" id="qualityMenu" role="menu" aria-label="清晰度选择" hidden></div>
+            <div class="quality-menu audio-menu" id="audioMenu" role="menu" aria-label="片源声道选择" hidden></div>
+            <div class="quality-menu output-menu" id="outputMenu" role="menu" aria-label="声音输出设备选择" hidden></div>
+            <div class="player-controls" id="playerControls">
+              <button class="ctrl-btn ctrl-play" id="btnPlay" type="button" aria-label="播放" title="播放 / 暂停（空格）">
+                <svg class="icon"><use id="playIconUse" href="#i-play"></use></svg>
+              </button>
+              <div class="volume-group" id="volumeGroup">
+                <button class="ctrl-btn" id="btnMute" type="button" aria-label="静音" title="静音（M）">
+                  <svg class="icon"><use id="volumeIconUse" href="#i-volume-high"></use></svg>
+                </button>
+                <input class="volume-slider" id="volumeSlider" type="range" min="0" max="100" value="72" aria-label="音量" style="--vol:72%">
+              </div>
+              <button class="audio-track-btn output-device-btn" id="btnOutputDevice" type="button" aria-haspopup="menu" aria-expanded="false" title="选择声音输出设备（喇叭）"><svg class="icon"><use href="#i-volume-high"></use></svg><span id="outputDeviceLabel">输出 · 系统默认</span></button>
+              <button class="live-pill" id="liveEdgeBtn" type="button" title="回到直播最新画面" aria-label="回到直播">
+                <span class="live-pulse"></span><span>LIVE</span>
+              </button>
+              <button class="quality-pill" id="qualityPill" type="button" aria-haspopup="menu" aria-expanded="false" title="选择清晰度">自动</button>
+              <button class="audio-track-btn" id="btnAudioTrack" type="button" aria-haspopup="menu" aria-expanded="false" title="选择片源声道（语言 / 声道）"><svg class="icon"><use href="#i-wave"></use></svg><span id="audioTrackLabel">单音轨</span></button>
+              <span class="controls-spacer"></span>
+              <button class="ctrl-btn" id="btnRetry" type="button" aria-label="重新连接" title="重新连接（R）">
+                <svg class="icon"><use href="#i-refresh"></use></svg>
+              </button>
+              <button class="ctrl-btn" id="btnPip" type="button" aria-label="画中画" title="画中画（P）">
+                <svg class="icon"><use href="#i-picture"></use></svg>
+              </button>
+              <button class="ctrl-btn" id="btnFullscreen" type="button" aria-label="全屏" title="全屏（F）">
+                <svg class="icon"><use id="fullscreenIconUse" href="#i-fullscreen"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="nowCardSlot"></div>
+          <div id="upNextSlot"></div>
+
+          <div class="stage-footnote">
+            <span>公开直播目录 · 信号版权归各播出机构所有</span>
+            <span id="stageFootnoteRight">—</span>
+          </div>
+        </section>
+
+        <aside class="library-panel panel" aria-label="频道列表">
+          <div class="library-top">
+            <div class="library-title-row">
+              <div>
+                <span class="library-kicker">CHANNEL GUIDE</span>
+                <h2 id="libraryTitle"><span id="libraryTitleText">全部频道</span> <span id="libraryCount">0</span></h2>
+              </div>
+              <button class="mini-icon-btn" id="sortBtn" type="button" aria-label="切换排序方式" title="切换排序：推荐 / 名称">
+                <svg class="icon"><use href="#i-shuffle"></use></svg>
+              </button>
+            </div>
+            <div class="search-box" id="searchBox">
+              <svg class="icon search-icon"><use href="#i-search"></use></svg>
+              <input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜索频道、国家或语言…" aria-label="搜索频道">
+              <kbd>/</kbd>
+              <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden><svg class="icon"><use href="#i-x"></use></svg></button>
+            </div>
+            <div class="country-chips" id="countryChips" aria-label="按国家或地区筛选"></div>
+          </div>
+          <div class="channel-list" id="channelList" role="listbox" aria-label="频道列表"></div>
+          <div class="library-footer">
+            <span class="mini-live-dot"></span><span id="libraryFooterText">正在准备频道列表…</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <div class="modal-head">
+        <div>
+          <span class="library-kicker">ABOUT &amp; SETTINGS</span>
+          <h2 id="modalTitle">播放与数据说明</h2>
+        </div>
+        <button class="icon-btn modal-close" id="modalClose" type="button" aria-label="关闭设置"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="modal-scroll">
+        <div class="modal-section">
+          <h3>播放偏好</h3>
+          <label class="setting-row">
+            <span><strong>启动时自动播放</strong><small>打开应用后自动连接上次观看的频道</small></span>
+            <input type="checkbox" id="settingAutoplay" class="switch-input">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+          <label class="setting-row">
+            <span><strong>记住音量</strong><small>下次打开时沿用本次调整的音量</small></span>
+            <input type="checkbox" id="settingRememberVolume" class="switch-input">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div class="modal-section">
+          <h3>快捷键</h3>
+          <div class="shortcut-grid">
+            <div><kbd>Space</kbd><span>播放 / 暂停</span></div>
+            <div><kbd>F</kbd><span>全屏 / 退出全屏</span></div>
+            <div><kbd>M</kbd><span>静音 / 取消静音</span></div>
+            <div><kbd>P</kbd><span>画中画</span></div>
+            <div><kbd>←</kbd><kbd>→</kbd><span>上一个 / 下一个频道</span></div>
+            <div><kbd>↑</kbd><kbd>↓</kbd><span>音量加减</span></div>
+            <div><kbd>/</kbd><span>搜索频道</span></div>
+            <div><kbd>R</kbd><span>重新连接当前频道</span></div>
+          </div>
+        </div>
+        <div class="modal-section about-copy">
+          <h3>关于频道与信号</h3>
+          <p>本应用只做一件事：把散落在世界各地的<strong>公开直播电视频道</strong>，整理成一份打开就能看的节目单。</p>
+          <p>频道目录综合自 <button class="inline-link" type="button" id="iptvLink">iptv-org 公开 API</button>、央视及地方台公开目录、广西网络广播电视台等公开来源；直播地址指向各广播机构或公开分发平台的 HLS 源，台标来自公开台标库或由应用生成字母徽标。目录生成时会逐条检查主清单与直播分片，当前网络无法验证的线路不会进入默认列表。</p>
+          <p class="about-small" id="aboutStats">—</p>
+          <p class="about-note"><svg class="icon"><use href="#i-info"></use></svg>不托管视频、不破解 DRM、不绕过付费墙或地区限制。部分地区可能无法观看某些频道；节目内容与频道标识版权归原播出机构所有。</p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="ghost-btn" id="openDataFolderBtn" type="button"><svg class="icon"><use href="#i-folder"></use></svg>打开数据目录</button>
+        <span class="modal-foot-spacer"></span>
+        <span class="version-note" id="versionNote">环球视频伴侣 1.0</span>
+        <button class="solid-btn" id="modalDoneBtn" type="button">完成</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop adult-gate-backdrop" id="adultGateBackdrop" hidden>
+    <section class="adult-gate-card" id="adultGateCard" role="dialog" aria-modal="true" aria-labelledby="adultGateTitle" tabindex="-1">
+      <button class="icon-btn adult-gate-close" id="adultGateClose" type="button" aria-label="关闭成人专区"><svg class="icon"><use href="#i-x"></use></svg></button>
+      <div class="adult-gate-mark" aria-hidden="true"><span>18<sup>+</sup></span></div>
+      <div class="library-kicker">ADULTS ONLY · LOCAL ENCRYPTION</div>
+      <h2 id="adultGateTitle">成人专区</h2>
+      <p class="adult-gate-lead" id="adultGateLead">此分区包含仅适合成年人观看的频道。请先完成本地密码验证，再进入观看。</p>
+      <form id="adultGateForm" novalidate autocomplete="off">
+        <div class="adult-field-group" id="adultSetupFields">
+          <label for="adultPassword">设置进入密码</label>
+          <div class="adult-input-wrap"><input id="adultPassword" type="password" minlength="6" maxlength="64" placeholder="至少 6 位，建议字母加数字" autocomplete="new-password"><span>6+ 位</span></div>
+          <label for="adultPasswordConfirm">再次输入密码</label>
+          <input id="adultPasswordConfirm" type="password" minlength="6" maxlength="64" placeholder="请再输入一次以便确认" autocomplete="new-password">
+        </div>
+        <div class="adult-field-group" id="adultUnlockFields" hidden>
+          <label for="adultUnlockPassword">输入成人专区密码</label>
+          <input id="adultUnlockPassword" type="password" maxlength="64" placeholder="请输入你设置的本地密码" autocomplete="current-password">
+        </div>
+        <p class="adult-form-error" id="adultGateError" hidden></p>
+        <div class="adult-gate-note"><svg class="icon"><use href="#i-shield"></use></svg><span>频道数据以 AES-256-GCM 加密保存在本机；应用不保存明文密码，也不会把密码上传到网络。</span></div>
+        <div class="adult-gate-actions">
+          <button class="ghost-btn" id="adultGateCancel" type="button">取消</button>
+          <button class="solid-btn" id="adultGateSubmit" type="submit">设置密码并进入</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/hls.min.js"></script>
+  <script src="bridge.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
