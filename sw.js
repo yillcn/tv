@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gtv-mobile-v1';
+const CACHE_NAME = 'gtv-mobile-v2';
 const ASSETS = [
   "./",
   "./app.js",
@@ -82,6 +82,7 @@ const ASSETS = [
   "./assets/logos/weathernation-us.png",
   "./assets/logos/wion-in.png",
   "./bridge.js",
+  "./catalog.js",
   "./data/channels.json",
   "./icons/icon-180.png",
   "./icons/icon-192.png",

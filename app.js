@@ -2,6 +2,7 @@
   'use strict';
 
   const bridge = window.tvBridge;
+  const touchControlsOnly = window.__GTV_TOUCH_CONTROLS_ONLY__ === true;
   const STORAGE_KEY = 'huanqiu.video.companion.v1';
   const $ = id => document.getElementById(id);
 
@@ -28,6 +29,12 @@
     audioTrackLabel: $('audioTrackLabel'),
     btnOutputDevice: $('btnOutputDevice'),
     outputDeviceLabel: $('outputDeviceLabel'),
+    localSeek: $('localSeek'),
+    seekSlider: $('seekSlider'),
+    btnSeekBack: $('btnSeekBack'),
+    btnSeekForward: $('btnSeekForward'),
+    seekCurrent: $('seekCurrent'),
+    seekDuration: $('seekDuration'),
     onAirText: $('onAirText'),
     onAirPill: $('onAirPill'),
     bufferRing: $('bufferRing'),
@@ -1084,7 +1091,7 @@
       return `<div class="overlay-error"><div class="overlay-symbol">${icon('alert')}</div><h3 class="overlay-title">信号暂时不可用</h3><p class="overlay-text">${escapeHtml(detail)}</p><div class="overlay-actions"><button class="overlay-btn primary" type="button" data-action="retry">${icon('refresh')}重试当前频道</button><button class="overlay-btn" type="button" data-action="next">换一个频道</button></div></div>`;
     }
     if (status === 'paused') {
-      return `<button class="overlay-play-big" type="button" data-action="resume" aria-label="继续播放">${icon('play')}</button><h3 class="overlay-title">已暂停 · 点击继续直播</h3><p class="overlay-text">${escapeHtml(name)}</p>`;
+      return `<button class="overlay-play-big" type="button" data-action="resume" aria-label="继续播放">${icon('play')}</button><h3 class="overlay-title">${local ? '已暂停 · 点击继续播放' : '已暂停 · 点击继续直播'}</h3><p class="overlay-text">${escapeHtml(name)}</p>`;
     }
     if (status === 'ended') {
       return `<button class="overlay-play-big" type="button" data-action="resume" aria-label="重新播放">${icon('replay')}</button><h3 class="overlay-title">播放结束</h3><p class="overlay-text">${escapeHtml(name)}${local ? ' · 点击重新播放' : ''}</p>`;
@@ -1100,6 +1107,9 @@
     const channel = getActiveChannel();
     const local = state.activeLocal;
     const status = state.player.status;
+    els.localSeek.hidden = !local;
+    els.playerShell.classList.toggle('is-local', !!local);
+    if (local) updateLocalSeekUi();
     if (channel) {
       const prefix = status === 'error' ? '信号中断' : status === 'loading' ? '正在连接' : status === 'paused' ? '已暂停' : status === 'idle' ? '准备播放' : '正在直播';
       els.onAirText.textContent = `${prefix} · ${channel.name}`;
@@ -1518,6 +1528,64 @@
   }
 
   /* ───────────── Local video ───────────── */
+  function formatPlaybackTime(value) {
+    const total = Math.max(0, Math.floor(Number(value) || 0));
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const seconds = total % 60;
+    return hours > 0
+      ? `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
+      : `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  }
+
+  function localDuration() {
+    const duration = Number(els.video.duration);
+    return Number.isFinite(duration) && duration > 0 ? duration : 0;
+  }
+
+  function updateLocalSeekUi() {
+    if (!state.activeLocal) {
+      els.localSeek.hidden = true;
+      return;
+    }
+    const duration = localDuration();
+    const current = duration ? clamp(Number(els.video.currentTime) || 0, 0, duration) : 0;
+    const fraction = duration ? current / duration : 0;
+    els.localSeek.hidden = false;
+    els.seekSlider.disabled = !duration;
+    els.seekSlider.value = String(Math.round(fraction * 1000));
+    els.seekSlider.style.setProperty('--seek', (fraction * 100).toFixed(2) + '%');
+    els.seekCurrent.textContent = formatPlaybackTime(current);
+    els.seekDuration.textContent = duration ? formatPlaybackTime(duration) : '--:--';
+    els.seekSlider.setAttribute('aria-valuetext', duration ? `${formatPlaybackTime(current)} / ${formatPlaybackTime(duration)}` : '视频时长未知');
+  }
+
+  function seekLocalTo(targetSeconds) {
+    if (!state.activeLocal) return false;
+    const duration = localDuration();
+    if (!duration) return false;
+    const target = clamp(Number(targetSeconds) || 0, 0, Math.max(0, duration - 0.05));
+    try { els.video.currentTime = target; } catch { return false; }
+    if (state.player.status === 'ended') setPlayerState('paused');
+    updateLocalSeekUi();
+    return true;
+  }
+
+  function seekLocalBy(deltaSeconds) {
+    if (!state.activeLocal) return false;
+    const changed = seekLocalTo(els.video.currentTime + deltaSeconds);
+    if (changed) showToast(`${deltaSeconds < 0 ? '已后退' : '已前进'} ${Math.abs(Math.round(deltaSeconds))} 秒`, 900);
+    return changed;
+  }
+
+  function onLocalSeekInput() {
+    if (!state.activeLocal) return;
+    const duration = localDuration();
+    if (!duration) return;
+    const fraction = clamp(Number(els.seekSlider.value) / 1000, 0, 1);
+    seekLocalTo(fraction * duration);
+  }
+
   function attemptLocalPlay() {
     try {
       const p = els.video.play();
@@ -2079,6 +2147,18 @@
     els.btnRetry.addEventListener('click', retryCurrent);
     els.btnPip.addEventListener('click', togglePictureInPicture);
     els.btnFullscreen.addEventListener('click', toggleFullscreen);
+    els.btnSeekBack.addEventListener('click', () => seekLocalBy(-10));
+    els.btnSeekForward.addEventListener('click', () => seekLocalBy(10));
+    els.seekSlider.addEventListener('input', onLocalSeekInput);
+    els.seekSlider.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      event.stopPropagation();
+      seekLocalBy(event.key === 'ArrowRight' ? 5 : -5);
+    });
+    ['loadedmetadata', 'durationchange', 'timeupdate', 'seeked', 'emptied'].forEach(eventName => {
+      els.video.addEventListener(eventName, () => { if (state.activeLocal) updateLocalSeekUi(); });
+    });
     els.liveEdgeBtn.addEventListener('click', () => {
       if (!getActiveChannel()) { showToast('本地视频没有直播进度'); return; }
       const wasPaused = state.player.status === 'paused';
@@ -2107,8 +2187,14 @@
       state.muted = !!els.video.muted;
       updateVolumeUI();
     });
-    els.video.addEventListener('click', () => { if (state.player.status !== 'idle') togglePlay(); });
-    els.video.addEventListener('dblclick', toggleFullscreen);
+    els.video.addEventListener('click', () => {
+      if (touchControlsOnly) return;
+      if (state.player.status !== 'idle') togglePlay();
+    });
+    els.video.addEventListener('dblclick', () => {
+      if (touchControlsOnly) return;
+      toggleFullscreen();
+    });
     document.addEventListener('fullscreenchange', () => {
       els.fullscreenIconUse.setAttribute('href', document.fullscreenElement ? '#i-fullscreen-exit' : '#i-fullscreen');
       els.btnFullscreen.setAttribute('aria-label', document.fullscreenElement ? '退出全屏' : '全屏');
@@ -2177,8 +2263,8 @@
       else if (key === 'm') { event.preventDefault(); toggleMute(); }
       else if (key === 'p') { event.preventDefault(); togglePictureInPicture(); }
       else if (key === 'r') { event.preventDefault(); retryCurrent(); }
-      else if (event.key === 'ArrowRight') { if (els.modalBackdrop.hidden) { event.preventDefault(); playAdjacent(1); } }
-      else if (event.key === 'ArrowLeft') { if (els.modalBackdrop.hidden) { event.preventDefault(); playAdjacent(-1); } }
+      else if (event.key === 'ArrowRight') { if (els.modalBackdrop.hidden) { event.preventDefault(); if (state.activeLocal) seekLocalBy(5); else playAdjacent(1); } }
+      else if (event.key === 'ArrowLeft') { if (els.modalBackdrop.hidden) { event.preventDefault(); if (state.activeLocal) seekLocalBy(-5); else playAdjacent(-1); } }
       else if (event.key === 'ArrowUp') { event.preventDefault(); adjustVolume(0.05); }
       else if (event.key === 'ArrowDown') { event.preventDefault(); adjustVolume(-0.05); }
     });
@@ -2299,6 +2385,14 @@
           adultLockBtnVisible: !els.adultLockBtn.hidden,
           qualityLabel: els.qualityPill.textContent,
           volumeLabel: els.volumeSlider.value,
+          localSeek: {
+            hidden: els.localSeek.hidden,
+            value: Number(els.seekSlider.value),
+            disabled: els.seekSlider.disabled,
+            currentLabel: els.seekCurrent.textContent,
+            durationLabel: els.seekDuration.textContent,
+            ariaValueText: els.seekSlider.getAttribute('aria-valuetext') || '',
+          },
           pageTitle: document.title,
           layout: {
             viewport: [window.innerWidth, window.innerHeight],

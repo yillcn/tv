@@ -2,6 +2,9 @@
 (function () {
   'use strict';
 
+  // Touch builds must not toggle playback when the user taps the picture; only controls do that.
+  window.__GTV_TOUCH_CONTROLS_ONLY__ = true;
+
   const APP_INFO = {
     name: '环球视频伴侣',
     version: '1.0.0',
@@ -41,9 +44,16 @@
   window.tvBridge = {
     getAppInfo: async () => APP_INFO,
     loadCatalog: async () => {
-      const response = await fetch('data/channels.json', { cache: 'no-store' });
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      return await response.json();
+      let fetchError = null;
+      try {
+        const response = await fetch('data/channels.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return await response.json();
+      } catch (error) { fetchError = error; }
+      // Android WebView loads the bundled app from file://; if local fetch is unavailable,
+      // the same catalog is embedded as a plain script by the mobile build.
+      if (window.__GTV_CATALOG__) return window.__GTV_CATALOG__;
+      throw fetchError || new Error('catalog unavailable');
     },
     // Mobile browsers do not allow scripts to change Referer / User-Agent per request.
     setStreamHeaders: noop,
